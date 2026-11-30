@@ -1,0 +1,12 @@
+<h1>Bienvenido a SC-TECH</h1>
+
+<p>Usuario: {{ request.user.email }}</p>
+
+<h2>Panel de usuario</h2>
+
+<p>Has iniciado sesión correctamente.</p>
+
+<form method="post" action="{% url 'usuarios:logout' %}">
+    {% csrf_token %}
+    <button type="submit">Cerrar sesión</button>
+</form>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | SC-TECH</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F1F1FB;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .login {
+            background: white;
+            padding: 35px;
+            width: 340px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        h2 {
+            color: #342B82;
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+        }
+
+        input { border: 1px solid #ccc; }
+
+        button {
+            background: #004AFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error { color: #b91c1c; }
+    </style>
+</head>
+<body>
+
+<div class="login">
+    <h2>SC-TECH | UTC</h2>
+    <h3>Iniciar sesión</h3>
+
+    {% if form.errors %}
+        <p class="error">Credenciales incorrectas.</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Correo electrónico</label>
+        <input type="email"
+               name="username"
+               autocomplete="username"
+               required>
+
+        <label>Contraseña</label>
+        <input type="password"
+               name="password"
+               autocomplete="current-password"
+               required>
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <button type="submit">Ingresar</button>
+    </form>
+</div>
+
+</body>
+</html>
