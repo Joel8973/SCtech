@@ -715,7 +715,7 @@
                        class="boton-login">
                         Mi panel
                     </a>
-                {% else %}
+                {% elif not portada_estatica %}
                     <a href="{% url 'usuarios:login' %}"
                        class="boton-login">
                         Iniciar sesión
@@ -1282,6 +1282,7 @@
 
         </section>
 
+        {% if not portada_estatica %}
         <!-- =====================================
              ACCESO A PLATAFORMA
         ====================================== -->
@@ -1319,6 +1320,7 @@
             </div>
 
         </section>
+        {% endif %}
 
     </main>
 
@@ -1362,7 +1364,7 @@
                         <a href="{% url 'usuarios:panel' %}">
                             Mi panel
                         </a>
-                    {% else %}
+                    {% elif not portada_estatica %}
                         <a href="{% url 'usuarios:login' %}">
                             Iniciar sesión
                         </a>

@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SC-TECH | Universidad Técnica de Cotopaxi</title>
+
+    <style>
+        :root {
+            --morado: #392D86;
+            --azul: #0056D8;
+            --azul-oscuro: #172B58;
+            --cian: #008EC2;
+            --blanco: #FFFFFF;
+            --gris: #F0F0F1;
+            --fondo: #F6F7FB;
+            --texto: #27334C;
+            --secundario: #65718A;
+            --borde: #E4E8F2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--texto);
+            background: white;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* =========================
+           ENCABEZADO INSTITUCIONAL
+        ========================= */
+
+        .encabezado {
+            background: #F6F6FD;
+            border-bottom: 1px solid #D9DDEB;
+        }
+
+        .encabezado-contenido {
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .identidad {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-utc {
+            width: 140px;
+            height: 65px;
+        }
+
+        .logo-sctech {
+            width: 75px;
+            height: 65px;
+        }
+
+       .espacio-logo {
+        border: none;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        }
+
+        .espacio-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .separador {
+            width: 1px;
+            height: 48px;
+            background: #CDD1E7;
+        }
+
+        .nombre-sociedad h2 {
+            font-size: 24px;
+            color: var(--morado);
+            letter-spacing: 1px;
+        }
+
+        .nombre-sociedad p {
+            font-size: 12px;
+            color: #626B83;
+        }
+
+        .opciones-superiores {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .opciones-superiores a {
+            font-size: 13px;
+            color: var(--morado);
+            font-weight: 600;
+        }
+
+        .opciones-superiores a:hover {
+            color: var(--azul);
+        }
+
+        .boton-login {
+            padding: 12px 20px;
+            background: var(--azul);
+            color: white !important;
+            border-radius: 5px;
+        }
+
+        /* =========================
+           BARRA DE NAVEGACIÓN
+        ========================= */
+
+        .navegacion {
+            background: var(--gris);
+            border-bottom: 1px solid #E1E1E5;
+        }
+
+        .navegacion-contenido {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            min-height: 55px;
+            flex-wrap: wrap;
+        }
+
+        .navegacion a {
+            color: var(--azul);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .navegacion a:hover {
+            color: var(--morado);
+        }
+
+        /* =========================
+           BANNER PRINCIPAL
+        ========================= */
+
+        .hero {
+            min-height: 520px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    100deg,
+                    rgba(15, 30, 77, .96),
+                    rgba(52, 43, 130, .86),
+                    rgba(0, 86, 216, .45)
+                ),
+                #172B58;
+            overflow: hidden;
+        }
+
+        .imagen-hero {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .imagen-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .35;
+        }
+
+        .hero-contenido {
+            position: relative;
+            z-index: 1;
+            padding: 85px 0;
+            color: white;
+        }
+
+        .hero-texto {
+            max-width: 700px;
+        }
+
+        .etiqueta-hero {
+            font-size: 12px;
+            color: #B9D6FF;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.12;
+            margin: 22px 0;
+        }
+
+        .hero h1 span {
+            color: #8EDAFF;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #E6ECFF;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 13px 25px;
+            background: var(--azul);
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: .3s;
+        }
+
+        .boton:hover {
+            background: #003FAF;
+        }
+
+        .boton-borde {
+            background: transparent;
+            border: 1px solid white;
+        }
+
+        .boton-borde:hover {
+            background: rgba(255,255,255,.15);
+        }
+
+        .aviso-imagen {
+            position: absolute;
+            right: 25px;
+            bottom: 20px;
+            color: #D8E4FF;
+            font-size: 11px;
+            border: 1px dashed #A8BCEB;
+            padding: 8px 12px;
+        }
+
+        /* =========================
+           SECCIONES GENERALES
+        ========================= */
+
+        .seccion {
+            padding: 80px 0;
+        }
+
+        .fondo-claro {
+            background: var(--fondo);
+        }
+
+        .encabezado-seccion {
+            margin-bottom: 35px;
+        }
+
+        .subtitulo {
+            color: var(--azul);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .encabezado-seccion h2 {
+            color: var(--morado);
+            font-size: clamp(27px, 3vw, 36px);
+            margin: 12px 0;
+        }
+
+        .encabezado-seccion p {
+            max-width: 750px;
+            color: var(--secundario);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           QUIÉNES SOMOS
+        ========================= */
+
+        .nosotros-contenido {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .nosotros-descripcion {
+            font-size: 16px;
+            line-height: 2;
+            color: #46516B;
+        }
+
+        .mision-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .informacion {
+            background: #F5F5FC;
+            padding: 25px;
+            border-left: 4px solid var(--morado);
+        }
+
+        .informacion h3 {
+            color: var(--morado);
+            margin-bottom: 12px;
+        }
+
+        .informacion p {
+            color: var(--secundario);
+            font-size: 13px;
+        }
+
+        /* =========================
+           TARJETAS DE CONTENIDO
+        ========================= */
+
+        .grid-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .tarjeta {
+            background: white;
+            border: 1px solid var(--borde);
+            transition: .3s;
+            overflow: hidden;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(27,42,89,.10);
+        }
+
+        .miniatura {
+            height: 190px;
+            background: #E9ECF5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8993A9;
+        }
+
+        .miniatura img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .espacio-imagen {
+            border: 1px dashed #A9B1C7;
+            padding: 10px 15px;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .tarjeta-contenido {
+            padding: 23px;
+        }
+
+        .categoria {
+            color: var(--azul);
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tarjeta h3 {
+            color: #28336F;
+            font-size: 19px;
+            margin: 12px 0;
+            line-height: 1.4;
+        }
+
+        .tarjeta p {
+            color: var(--secundario);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .tarjeta-footer {
+            padding-top: 15px;
+            margin-top: 18px;
+            border-top: 1px solid var(--borde);
+            font-size: 12px;
+            color: #8490A4;
+        }
+
+        /* =========================
+           PODCAST
+        ========================= */
+
+        .podcast-contenedor {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            background: #202C68;
+            color: white;
+            overflow: hidden;
+        }
+
+        .podcast-imagen {
+            min-height: 320px;
+            background: #4B4C8F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .podcast-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .podcast-info {
+            padding: 50px;
+        }
+
+        .podcast-info h3 {
+            font-size: 30px;
+            line-height: 1.3;
+            margin: 15px 0;
+        }
+
+        .podcast-info p {
+            font-size: 14px;
+            color: #D8E0F7;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .podcast-info .boton {
+            background: white;
+            color: var(--morado);
+        }
+
+        /* =========================
+           ACTIVIDADES
+        ========================= */
+
+        .actividades-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .actividad {
+            border: 1px solid var(--borde);
+            border-top: 4px solid var(--azul);
+            padding: 28px;
+            background: white;
+        }
+
+        .actividad h3 {
+            color: var(--morado);
+            font-size: 19px;
+            margin: 12px 0;
+        }
+
+        .actividad p {
+            color: var(--secundario);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           INVITACIÓN
+        ========================= */
+
+        .invitacion {
+            background: #242B72;
+            color: white;
+            padding: 60px 0;
+        }
+
+        .invitacion-contenido {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .invitacion h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .invitacion p {
+            color: #D3DCF5;
+            font-size: 14px;
+        }
+
+        /* =========================
+           PIE DE PÁGINA
+        ========================= */
+
+        footer {
+            background: #151F47;
+            color: white;
+            padding: 55px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h3 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            font-size: 13px;
+            color: #C5CFE6;
+            line-height: 2;
+        }
+
+        footer a {
+            display: block;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-final {
+            text-align: center;
+            border-top: 1px solid #3A466E;
+            padding-top: 22px;
+            margin-top: 35px;
+            font-size: 12px;
+            color: #A9B5D2;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+            .nosotros-contenido {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-tarjetas,
+            .actividades-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .opciones-superiores {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .encabezado-contenido {
+                flex-direction: column;
+                padding: 18px 0;
+                align-items: flex-start;
+            }
+
+            .identidad {
+                gap: 10px;
+            }
+
+            .logo-utc {
+                width: 100px;
+            }
+
+            .logo-sctech {
+                width: 55px;
+            }
+
+            .nombre-sociedad h2 {
+                font-size: 19px;
+            }
+
+            .opciones-superiores {
+                flex-wrap: wrap;
+            }
+
+            .navegacion-contenido {
+                padding: 15px 0;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 470px;
+            }
+
+            .hero-contenido {
+                padding: 65px 0;
+            }
+
+            .aviso-imagen {
+                display: none;
+            }
+
+            .seccion {
+                padding: 55px 0;
+            }
+
+            .mision-vision,
+            .grid-tarjetas,
+            .actividades-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .podcast-contenedor {
+                grid-template-columns: 1fr;
+            }
+
+            .podcast-info {
+                padding: 30px;
+            }
+
+            .invitacion-contenido {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         ENCABEZADO INSTITUCIONAL
+    ====================================== -->
+
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+
+            <div class="identidad">
+
+                <!-- AQUÍ COLOCARÁS EL LOGO UTC -->
+                <div class="espacio-logo logo-utc">
+
+                    <img src="static/core/img/dspace-logo-utc.png"
+                         alt="Universidad Técnica de Cotopaxi">
+
+                </div>
+
+                <div class="separador"></div>
+
+                <!-- AQUÍ COLOCARÁS EL LOGO SC-TECH -->
+                <div class="espacio-logo logo-sctech">
+
+
+                    
+                    <img src="static/core/img/Logo%20SC-TECH%20con%20laptop%20y%20birrete.png"
+                         alt="SC-TECH">
+  
+                </div>
+
+                <div class="nombre-sociedad">
+                    <h2>SC-TECH</h2>
+                    <p>Sociedad de Competencias Tecnológicas</p>
+                </div>
+
+            </div>
+
+            <div class="opciones-superiores">
+                <a href="#nosotros">Nosotros</a>
+                <a href="#noticias">Publicaciones</a>
+
+                
+            </div>
+
+        </div>
+    </header>
+
+    <!-- =====================================
+         MENÚ DE NAVEGACIÓN
+    ====================================== -->
+
+    <nav class="navegacion">
+        <div class="contenedor navegacion-contenido">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">La Sociedad</a>
+            <a href="#videos">Videos educativos</a>
+            <a href="#podcasts">Podcasts</a>
+            <a href="#noticias">Noticias</a>
+            <a href="#actividades">Actividades</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- =====================================
+             PORTADA PRINCIPAL
+        ====================================== -->
+
+        <section class="hero" id="inicio">
+
+            
+
+            <div class="contenedor hero-contenido">
+
+                <div class="hero-texto">
+
+                    <span class="etiqueta-hero">
+                        Universidad Técnica de Cotopaxi
+                    </span>
+
+                    <h1>
+                        Explora, aprende
+                        <br>
+                        y <span>transforma.</span>
+                    </h1>
+
+                    <p>
+                        Bienvenido a SC-TECH, un espacio
+                        estudiantil dedicado al aprendizaje,
+                        la innovación y el desarrollo de
+                        competencias tecnológicas.
+
+                        Descubre contenidos educativos,
+                        proyectos y oportunidades para
+                        fortalecer tus conocimientos.
+                    </p>
+
+                    <div class="botones">
+                        <a href="#videos" class="boton">
+                            Explorar contenidos
+                        </a>
+
+                        <a href="#nosotros"
+                           class="boton boton-borde">
+                            Conocer la Sociedad
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="aviso-imagen">
+                ESPACIO PARA FOTOGRAFÍA INSTITUCIONAL
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             SOBRE SC-TECH
+        ====================================== -->
+
+        <section class="seccion" id="nosotros">
+
+            <div class="contenedor">
+
+                <div class="encabezado-seccion">
+                    <span class="subtitulo">
+                        Nuestra identidad
+                    </span>
+
+                    <h2>Conoce SC-TECH</h2>
+                </div>
+
+                <div class="nosotros-contenido">
+
+                    <div class="nosotros-descripcion">
+
+                        <p>
+                            La Sociedad de Competencias Tecnológicas
+                            (SC-TECH) es una iniciativa estudiantil
+                            de la Universidad Técnica de Cotopaxi,
+                            originada en la carrera de Sistemas
+                            de Información.
+                        </p>
+
+                        <p>
+                            Nuestro propósito es fortalecer
+                            el aprendizaje tecnológico mediante
+                            actividades prácticas, proyectos
+                            colaborativos, competencias y
+                            espacios para compartir conocimientos.
+                        </p>
+
+                    </div>
+
+                    <div class="mision-vision">
+
+                        <article class="informacion">
+                            <h3>Misión</h3>
+
+                            <p>
+                                Promover el desarrollo de competencias
+                                tecnológicas mediante formación
+                                práctica, proyectos colaborativos
+                                y participación en competencias.
+                            </p>
+                        </article>
+
+                        <article class="informacion">
+                            <h3>Visión</h3>
+
+                            <p>
+                                Ser una sociedad estudiantil
+                                de referencia por su aporte
+                                a la formación tecnológica,
+                                innovación y proyección
+                                de los estudiantes.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             VIDEOS EDUCATIVOS
+        ====================================== -->
+
+        <section class="seccion fondo-claro" id="videos">
+
+            <div class="contenedor">
+
+                <div class="encabezado-seccion">
+                    <span class="subtitulo">
+                        Biblioteca audiovisual
+                    </span>
+
+                    <h2>Aprende con nuestros videos</h2>
+
+                    <p>
+                        Explora tutoriales, explicaciones y
+                        recursos audiovisuales relacionados
+                        con programación, desarrollo de software,
+                        bases de datos y herramientas tecnológicas.
+                    </p>
+                </div>
+
+                <div class="grid-tarjetas">
+
+                    <!-- VIDEO 1 -->
+
+                    <article class="tarjeta">
+
+                        <div class="miniatura">
+                            <div class="espacio-imagen">
+                                MINIATURA VIDEO 01
+                            </div>
+                        </div>
+
+                        <div class="tarjeta-contenido">
+
+                            <span class="categoria">
+                                Desarrollo web
+                            </span>
+
+                            <h3>Introducción a Django</h3>
+
+                            <p>
+                                Espacio para un video explicativo
+                                sobre el desarrollo de aplicaciones
+                                web utilizando Python y Django.
+                            </p>
+
+                            <div class="tarjeta-footer">
+                                Contenido de ejemplo
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- VIDEO 2 -->
+
+                    <article class="tarjeta">
+
+                        <div class="miniatura">
+                            <div class="espacio-imagen">
+                                MINIATURA VIDEO 02
+                            </div>
+                        </div>
+
+                        <div class="tarjeta-contenido">
+
+                            <span class="categoria">
+                                Programación
+                            </span>
+
+                            <h3>Fundamentos de Python</h3>
+
+                            <p>
+                                Espacio para presentar tutoriales
+                                sobre variables, estructuras
+                                de control y fundamentos
+                                de programación.
+                            </p>
+
+                            <div class="tarjeta-footer">
+                                Contenido de ejemplo
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- VIDEO 3 -->
+
+                    <article class="tarjeta">
+
+                        <div class="miniatura">
+                            <div class="espacio-imagen">
+                                MINIATURA VIDEO 03
+                            </div>
+                        </div>
+
+                        <div class="tarjeta-contenido">
+
+                            <span class="categoria">
+                                Herramientas
+                            </span>
+
+                            <h3>Control de versiones con Git</h3>
+
+                            <p>
+                                Espacio para tutoriales
+                                sobre repositorios, commits,
+                                ramas y trabajo colaborativo.
+                            </p>
+
+                            <div class="tarjeta-footer">
+                                Contenido de ejemplo
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             PODCAST
+        ====================================== -->
+
+        <section class="seccion" id="podcasts">
+
+            <div class="contenedor">
+
+                <div class="encabezado-seccion">
+                    <span class="subtitulo">
+                        Voces de la comunidad
+                    </span>
+
+                    <h2>Podcast SC-TECH</h2>
+
+                    <p>
+                        Un espacio para compartir experiencias,
+                        ideas y conversaciones sobre tecnología,
+                        innovación y desarrollo de software.
+                    </p>
+                </div>
+
+                <div class="podcast-contenedor">
+
+                    <div class="podcast-imagen">
+
+                        <div class="espacio-imagen">
+                            PORTADA DEL PODCAST
+                        </div>
+
+                    </div>
+
+                    <div class="podcast-info">
+
+                        <span class="subtitulo"
+                              style="color:#B9D6FF;">
+                            Próximamente
+                        </span>
+
+                        <h3>
+                            Conversaciones sobre tecnología
+                        </h3>
+
+                        <p>
+                            En esta sección publicaremos
+                            episodios de podcast relacionados
+                            con programación, experiencias
+                            académicas, nuevas herramientas
+                            y el mundo del desarrollo
+                            de software.
+                        </p>
+
+                        <span class="boton">
+                            Sección en preparación
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             NOTICIAS TECNOLÓGICAS
+        ====================================== -->
+
+        <section class="seccion fondo-claro" id="noticias">
+
+            <div class="contenedor">
+
+                <div class="encabezado-seccion">
+                    <span class="subtitulo">
+                        Actualidad tecnológica
+                    </span>
+
+                    <h2>Noticias y publicaciones</h2>
+
+                    <p>
+                        Información sobre tendencias,
+                        novedades del software,
+                        inteligencia artificial y
+                        publicaciones de nuestra comunidad.
+                    </p>
+                </div>
+
+                <div class="grid-tarjetas">
+
+                    <!-- NOTICIA 1 -->
+
+                    <article class="tarjeta">
+
+                        <div class="miniatura">
+                            <div class="espacio-imagen">
+                                IMAGEN NOTICIA 01
+                            </div>
+                        </div>
+
+                        <div class="tarjeta-contenido">
+
+                            <span class="categoria">
+                                Inteligencia artificial
+                            </span>
+
+                            <h3>
+                                Noticias sobre inteligencia artificial
+                            </h3>
+
+                            <p>
+                                Aquí colocaremos una publicación
+                                sobre avances, herramientas
+                                y aplicaciones de inteligencia
+                                artificial.
+                            </p>
+
+                            <div class="tarjeta-footer">
+                                Pendiente de publicación
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- NOTICIA 2 -->
+
+                    <article class="tarjeta">
+
+                        <div class="miniatura">
+                            <div class="espacio-imagen">
+                                IMAGEN NOTICIA 02
+                            </div>
+                        </div>
+
+                        <div class="tarjeta-contenido">
+
+                            <span class="categoria">
+                                Desarrollo de software
+                            </span>
+
+                            <h3>
+                                Novedades en herramientas de desarrollo
+                            </h3>
+
+                            <p>
+                                Espacio para noticias sobre
+                                frameworks, lenguajes de
+                                programación y plataformas
+                                para desarrolladores.
+                            </p>
+
+                            <div class="tarjeta-footer">
+                                Pendiente de publicación
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- NOTICIA 3 -->
+
+                    <article class="tarjeta">
+
+                        <div class="miniatura">
+                            <div class="espacio-imagen">
+                                IMAGEN NOTICIA 03
+                            </div>
+                        </div>
+
+                        <div class="tarjeta-contenido">
+
+                            <span class="categoria">
+                                Comunidad SC-TECH
+                            </span>
+
+                            <h3>
+                                Noticias de nuestra Sociedad
+                            </h3>
+
+                            <p>
+                                Publicaciones sobre actividades,
+                                logros estudiantiles,
+                                eventos tecnológicos
+                                y novedades de SC-TECH.
+                            </p>
+
+                            <div class="tarjeta-footer">
+                                Pendiente de publicación
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             ACTIVIDADES
+        ====================================== -->
+
+        <section class="seccion" id="actividades">
+
+            <div class="contenedor">
+
+                <div class="encabezado-seccion">
+                    <span class="subtitulo">
+                        Participación académica
+                    </span>
+
+                    <h2>Actividades de SC-TECH</h2>
+
+                    <p>
+                        Espacios de aprendizaje, intercambio
+                        de conocimientos y desarrollo
+                        de habilidades tecnológicas.
+                    </p>
+                </div>
+
+                <div class="actividades-grid">
+
+                    <article class="actividad">
+
+                        <span class="categoria">
+                            Formación práctica
+                        </span>
+
+                        <h3>Talleres tecnológicos</h3>
+
+                        <p>
+                            Sesiones de aprendizaje sobre
+                            programación, bases de datos,
+                            desarrollo web y otras
+                            herramientas tecnológicas.
+                        </p>
+
+                    </article>
+
+                    <article class="actividad">
+
+                        <span class="categoria">
+                            Divulgación
+                        </span>
+
+                        <h3>Charlas y conversatorios</h3>
+
+                        <p>
+                            Encuentros con estudiantes,
+                            docentes y profesionales
+                            para compartir experiencias
+                            y conocimientos.
+                        </p>
+
+                    </article>
+
+                    <article class="actividad">
+
+                        <span class="categoria">
+                            Trabajo colaborativo
+                        </span>
+
+                        <h3>Retos y mentorías</h3>
+
+                        <p>
+                            Actividades que promueven
+                            el aprendizaje en equipo,
+                            la resolución de problemas
+                            y la innovación.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        
+
+    </main>
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <div class="contenedor">
+
+            <div class="footer-grid">
+
+                <div>
+                    <h3>SC-TECH</h3>
+
+                    <p>
+                        Sociedad de Competencias Tecnológicas
+                        <br>
+                        Universidad Técnica de Cotopaxi
+                        <br>
+                        Latacunga, Ecuador
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Explorar</h3>
+
+                    <a href="#nosotros">La Sociedad</a>
+                    <a href="#videos">Videos educativos</a>
+                    <a href="#podcasts">Podcasts</a>
+                    <a href="#noticias">Noticias</a>
+                </div>
+
+                <div>
+                    <h3>Plataforma</h3>
+
+                    <a href="#actividades">Actividades</a>
+
+                    
+                </div>
+
+            </div>
+
+            <div class="footer-final">
+                © 2026 SC-TECH |
+                Universidad Técnica de Cotopaxi
+                | Prototipo de página web
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
