@@ -110,6 +110,29 @@ class VideosEducativosTests(TestCase):
         self.assertEqual(b''.join(respuesta.streaming_content), b'archivo de prueba')
         respuesta.close()
 
+        for rango, contenido, tramo in (
+            ('bytes=8-9', b'de', '8-9'),
+            ('bytes=3-6', b'hivo', '3-6'),
+            ('bytes=11-', b'prueba', '11-16'),
+            ('bytes=-6', b'prueba', '11-16'),
+        ):
+            with self.subTest(rango=rango):
+                respuesta = self.client.get(url, headers={'Range': rango})
+                self.assertEqual(respuesta.status_code, 206)
+                self.assertEqual(respuesta['Accept-Ranges'], 'bytes')
+                self.assertEqual(respuesta['Content-Range'], f'bytes {tramo}/17')
+                self.assertEqual(respuesta['Content-Length'], str(len(contenido)))
+                self.assertEqual(b''.join(respuesta.streaming_content), contenido)
+                respuesta.close()
+
+        respuesta = self.client.get(url, headers={'Range': 'bytes=17-'})
+        self.assertEqual(respuesta.status_code, 416)
+        self.assertEqual(respuesta['Content-Range'], 'bytes */17')
+        respuesta = self.client.head(url, headers={'Range': 'bytes=8-'})
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(respuesta['Content-Length'], '17')
+        respuesta.close()
+
         with self.settings(SUPABASE_STORAGE_ENDPOINT='https://storage.example.com/storage/v1/s3'):
             with patch.object(publicacion.archivo_video.storage, 'url', return_value='https://storage.example.com/firmado'):
                 respuesta = self.client.get(url)

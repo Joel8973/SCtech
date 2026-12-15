@@ -653,3 +653,121 @@ footer a:hover {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+.panel-cuenta {
+    padding: clamp(28px, 5vw, 72px) 0;
+    background: var(--fondo);
+}
+
+.panel-contenido {
+    max-width: 1080px;
+}
+
+.panel-cabecera {
+    padding: clamp(24px, 5vw, 52px);
+    border-radius: 18px;
+    background: linear-gradient(112deg, #1b2854, #392d86);
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.panel-cabecera h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+}
+
+.panel-cabecera p {
+    margin-top: 8px;
+    color: #e7e9ff;
+}
+
+.panel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.panel-tarjeta {
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: var(--blanco);
+}
+
+.panel-tarjeta h2 {
+    color: var(--azul-oscuro);
+    line-height: 1.25;
+}
+
+.panel-biblioteca p {
+    margin-top: 8px;
+    color: var(--secundario);
+}
+
+.panel-icono,
+.panel-inicial {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: #eeebff;
+    color: var(--morado);
+    font-weight: 700;
+}
+
+.panel-icono {
+    margin-bottom: 16px;
+    border-radius: 12px;
+}
+
+.panel-inicial {
+    flex: 0 0 44px;
+    border-radius: 50%;
+}
+
+.panel-acciones,
+.panel-perfil {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-acciones,
+.panel-sesion form {
+    margin-top: 20px;
+}
+
+.panel-sesion dl {
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+}
+
+.panel-sesion dt {
+    color: var(--secundario);
+    font-size: .875rem;
+}
+
+.panel-boton-secundario {
+    border: 1px solid var(--borde);
+    background: var(--blanco);
+    color: var(--morado);
+    cursor: pointer;
+}
+
+.panel-boton-secundario:hover {
+    background: #eeebff;
+}
+
+.panel-cuenta .boton:focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+    .panel-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

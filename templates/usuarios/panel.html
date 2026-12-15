@@ -1,17 +1,50 @@
 {% extends 'core/base.html' %}
+
 {% block titulo %}Mi panel | SC-TECH{% endblock %}
+
 {% block contenido %}
-<section class="seccion contenedor">
-    <h1>Mi panel</h1>
-    <p>{{ request.user.email }}</p>
-    {% if user.is_staff %}
-        {% if perms.core.add_videoeducativo or perms.core.change_videoeducativo %}
-            <a class="boton enlace-seccion" href="{% url 'usuarios:videos' %}">Gestionar videos educativos</a>
-        {% endif %}
-    {% endif %}
-    <form class="enlace-seccion" method="post" action="{% url 'usuarios:logout' %}">
-        {% csrf_token %}
-        <button class="boton" type="submit">Cerrar sesión</button>
-    </form>
+<section class="panel-cuenta">
+    <div class="contenedor panel-contenido">
+        <header class="panel-cabecera">
+            <h1>Mi panel</h1>
+            <p>Hola, {{ user.first_name|default:user.username }}.</p>
+        </header>
+
+        <div class="panel-grid">
+            <section class="panel-tarjeta panel-biblioteca" aria-labelledby="panel-videos-titulo">
+                <span class="panel-icono" aria-hidden="true">▶</span>
+                <h2 id="panel-videos-titulo">Videos educativos</h2>
+                {% if user.is_staff and perms.core.add_videoeducativo or user.is_staff and perms.core.change_videoeducativo %}
+                    <p>Gestiona los videos de SC-TECH y revisa qué está publicado.</p>
+                    <div class="panel-acciones">
+                        <a class="boton" href="{% url 'usuarios:videos' %}">Gestionar videos educativos</a>
+                        {% if perms.core.add_videoeducativo %}
+                            <a class="boton panel-boton-secundario" href="{% url 'usuarios:nuevo_video' %}">Añadir video</a>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <p>Consulta los videos publicados por la sociedad.</p>
+                    <div class="panel-acciones">
+                        <a class="boton" href="{% url 'core:videos' %}">Ver videos educativos</a>
+                    </div>
+                {% endif %}
+            </section>
+
+            <aside class="panel-tarjeta panel-sesion" aria-labelledby="panel-sesion-titulo">
+                <div class="panel-perfil">
+                    <span class="panel-inicial" aria-hidden="true">{{ user.username|slice:':1'|upper }}</span>
+                    <h2 id="panel-sesion-titulo">Tu cuenta</h2>
+                </div>
+                <dl>
+                    <dt>Correo electrónico</dt>
+                    <dd>{{ user.email }}</dd>
+                </dl>
+                <form method="post" action="{% url 'usuarios:logout' %}">
+                    {% csrf_token %}
+                    <button class="boton panel-boton-secundario" type="submit">Cerrar sesión</button>
+                </form>
+            </aside>
+        </div>
+    </div>
 </section>
 {% endblock %}

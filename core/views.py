@@ -1,13 +1,11 @@
-from pathlib import Path
-
 from django.conf import settings
-from django.http import FileResponse, Http404
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from .models import Publicacion
-from .video_storage import TIPOS_VIDEO
+from .video_storage import servir_video_local
 
 
 def secciones_portada():
@@ -57,9 +55,4 @@ def archivo_video(request, slug):
     if settings.SUPABASE_STORAGE_ENDPOINT:
         return redirect(archivo.url)
 
-    try:
-        stream = archivo.open('rb')
-    except FileNotFoundError as error:
-        raise Http404 from error
-    extension = Path(archivo.name).suffix.lower().lstrip('.')
-    return FileResponse(stream, content_type=TIPOS_VIDEO.get(extension, 'application/octet-stream'))
+    return servir_video_local(request, archivo)
