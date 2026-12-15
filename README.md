@@ -35,9 +35,13 @@ python manage.py createsuperuser
 
 Django exige SSL para la conexión configurada mediante `DATABASE_URL`. Las migraciones crean las tablas en PostgreSQL. Las cuentas y publicaciones de SQLite requieren una transferencia de datos aparte si deseas conservarlas allí.
 
-## Portada estática
+## Publicación automática en GitHub Pages
 
-`python manage.py exportar_portada` crea una instantánea de la portada y copia sus recursos a `docs/`. GitHub Pages puede servir esa instantánea desde la rama `main` y la carpeta `/docs`. Para disponer de todas las páginas, el administrador y las actualizaciones de la base de datos al publicar, hospeda la aplicación Django.
+La portada se publica en [SC-TECH en GitHub Pages](https://joel8973.github.io/SCtech/). Configura una vez **Settings → Pages → Build and deployment → Source → GitHub Actions** en el repositorio. A partir de entonces, cada push a `main` ejecuta el flujo [Publicar portada en GitHub Pages](.github/workflows/pages.yml).
+
+El flujo instala las dependencias, aplica todas las migraciones en una SQLite nueva del ejecutor, ejecuta las pruebas y regenera la portada y sus recursos con `python manage.py exportar_portada`. Publica únicamente la carpeta `docs/`. La exportación de CI usa una base vacía, por lo que las publicaciones o los enlaces agregados en tu panel local quedan fuera de GitHub Pages.
+
+GitHub Pages sirve la portada estática. El inicio de sesión, el panel, el catálogo dinámico y las migraciones de una base Supabase requieren un servidor Django. La automatización de Pages deja el servidor local y la base Supabase fuera del despliegue.
 
 ## Videos educativos
 
