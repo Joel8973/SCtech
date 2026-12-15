@@ -39,7 +39,7 @@ Django exige SSL para la conexión configurada mediante `DATABASE_URL`. Las migr
 
 La portada se publica en [SC-TECH en GitHub Pages](https://joel8973.github.io/SCtech/). Configura una vez **Settings → Pages → Build and deployment → Source → GitHub Actions** en el repositorio. A partir de entonces, cada push a `main` ejecuta el flujo [Publicar portada en GitHub Pages](.github/workflows/pages.yml).
 
-El flujo instala las dependencias, aplica todas las migraciones en una SQLite nueva del ejecutor, ejecuta las pruebas y regenera la portada y sus recursos con `python manage.py exportar_portada`. Publica únicamente la carpeta `docs/`. La exportación de CI usa una base vacía, por lo que las publicaciones o los enlaces agregados en tu panel local quedan fuera de GitHub Pages.
+El flujo instala las dependencias, aplica todas las migraciones en una SQLite nueva del ejecutor, ejecuta las pruebas y regenera la portada y sus recursos con `python manage.py exportar_portada`. Publica únicamente la carpeta `docs/`. La exportación de CI carga el contenido público de `core/fixtures/portada_pages.json` en una base nueva. Para cambiar los enlaces o publicaciones visibles en la portada de GitHub, actualiza ese archivo y súbelo junto con los cambios de código. Las cuentas, los borradores y los archivos de video del panel local quedan fuera de GitHub Pages.
 
 GitHub Pages sirve la portada estática. El inicio de sesión, el panel, el catálogo dinámico y las migraciones de una base Supabase requieren un servidor Django. La automatización de Pages deja el servidor local y la base Supabase fuera del despliegue.
 

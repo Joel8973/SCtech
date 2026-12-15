@@ -30,7 +30,9 @@ jobs:
           python manage.py migrate --noinput
           python manage.py test
       - name: Generar portada estática
-        run: python manage.py exportar_portada
+        run: |
+          python manage.py loaddata portada_pages
+          python manage.py exportar_portada
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs

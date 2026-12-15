@@ -1,0 +1,16 @@
+[
+  {
+    "model": "core.publicacion",
+    "fields": {
+      "seccion": "videos",
+      "titulo": "Python",
+      "slug": "python",
+      "resumen": "Node vs python",
+      "contenido": "",
+      "enlace": "https://www.facebook.com/share/r/1EDANeahuu/",
+      "archivo_video": "",
+      "publicada": true,
+      "creada": "2026-12-15T00:00:00Z"
+    }
+  }
+]
