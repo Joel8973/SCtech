@@ -1,0 +1,52 @@
+{% load static %}
+<header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+
+            <div class="identidad">
+
+                <!-- AQUÍ COLOCARÁS EL LOGO UTC -->
+                <div class="espacio-logo logo-utc">
+
+                    <img src="{% static 'core/img/dspace-logo-utc.png' %}"
+                         alt="Universidad Técnica de Cotopaxi">
+
+                </div>
+
+                <div class="separador"></div>
+
+                <!-- AQUÍ COLOCARÁS EL LOGO SC-TECH -->
+                <div class="espacio-logo logo-sctech">
+
+
+                    
+                    <img src="{% static 'core/img/Logo SC-TECH con laptop y birrete.png' %}"
+                         alt="SC-TECH">
+  
+                </div>
+
+                <div class="nombre-sociedad">
+                    <h2>SC-TECH</h2>
+                    <p>Sociedad de Competencias Tecnológicas</p>
+                </div>
+
+            </div>
+
+            <div class="opciones-superiores">
+                <a href="{% if portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}">Nosotros</a>
+                <a href="{% if portada_estatica %}#noticias{% else %}{% url 'core:noticias' %}{% endif %}">Publicaciones</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'usuarios:panel' %}"
+                       class="boton-login">
+                        Mi panel
+                    </a>
+                {% elif not portada_estatica %}
+                    <a href="{% url 'usuarios:login' %}"
+                       class="boton-login">
+                        Iniciar sesión
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+    </header>

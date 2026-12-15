@@ -1,0 +1,10 @@
+<nav class="navegacion">
+        <div class="contenedor navegacion-contenido">
+            <a href="{% if portada_estatica %}#inicio{% else %}{% url 'core:inicio' %}{% endif %}">Inicio</a>
+            <a href="{% if portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}">La Sociedad</a>
+            <a href="{% if portada_estatica %}#videos{% else %}{% url 'core:videos' %}{% endif %}">Videos educativos</a>
+            <a href="{% if portada_estatica %}#podcasts{% else %}{% url 'core:podcasts' %}{% endif %}">Podcasts</a>
+            <a href="{% if portada_estatica %}#noticias{% else %}{% url 'core:noticias' %}{% endif %}">Noticias</a>
+            <a href="{% if portada_estatica %}#actividades{% else %}{% url 'core:actividades' %}{% endif %}">Actividades</a>
+        </div>
+    </nav>

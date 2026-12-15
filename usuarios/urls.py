@@ -19,5 +19,8 @@ urlpatterns = [
         name='logout'
     ),
 
+    path('panel/videos/', views.panel_videos, name='videos'),
+    path('panel/videos/nuevo/', views.editar_video, name='nuevo_video'),
+    path('panel/videos/<int:pk>/editar/', views.editar_video, name='editar_video'),
     path('panel/', views.panel, name='panel'),
 ]

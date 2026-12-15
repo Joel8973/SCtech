@@ -6,6 +6,9 @@ from django.template.loader import render_to_string
 from django.test import override_settings
 
 
+from core.views import secciones_portada
+
+
 class Command(BaseCommand):
     help = 'Genera la portada estática y sus recursos en docs/ para GitHub Pages.'
 
@@ -19,7 +22,10 @@ class Command(BaseCommand):
             },
         }
         with override_settings(STORAGES=storages):
-            html = render_to_string('core/inicio.html', {'portada_estatica': True})
+            html = render_to_string('core/inicio.html', {
+                'portada_estatica': True,
+                'secciones': secciones_portada(),
+            })
 
         copytree(
             settings.BASE_DIR / 'core' / 'static',

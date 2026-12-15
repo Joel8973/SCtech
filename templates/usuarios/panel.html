@@ -1,12 +1,17 @@
-<h1>Bienvenido a SC-TECH</h1>
-
-<p>Usuario: {{ request.user.email }}</p>
-
-<h2>Panel de usuario</h2>
-
-<p>Has iniciado sesión correctamente.</p>
-
-<form method="post" action="{% url 'usuarios:logout' %}">
-    {% csrf_token %}
-    <button type="submit">Cerrar sesión</button>
-</form>
+{% extends 'core/base.html' %}
+{% block titulo %}Mi panel | SC-TECH{% endblock %}
+{% block contenido %}
+<section class="seccion contenedor">
+    <h1>Mi panel</h1>
+    <p>{{ request.user.email }}</p>
+    {% if user.is_staff %}
+        {% if perms.core.add_videoeducativo or perms.core.change_videoeducativo %}
+            <a class="boton enlace-seccion" href="{% url 'usuarios:videos' %}">Gestionar videos educativos</a>
+        {% endif %}
+    {% endif %}
+    <form class="enlace-seccion" method="post" action="{% url 'usuarios:logout' %}">
+        {% csrf_token %}
+        <button class="boton" type="submit">Cerrar sesión</button>
+    </form>
+</section>
+{% endblock %}

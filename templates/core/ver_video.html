@@ -1,0 +1,49 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}{{ publicacion.titulo }} | SC-TECH{% endblock %}
+
+{% block contenido %}
+<section class="biblioteca-videos seccion">
+    <div class="contenedor">
+        <a class="enlace-contenido volver-videos" href="{% url 'core:videos' %}">← Todos los videos</a>
+        <div class="vista-video{% if otros_videos %} vista-video-con-lista{% endif %}">
+            <article class="video-principal">
+                <header class="encabezado-seccion">
+                    <h1>{{ publicacion.titulo }}</h1>
+                </header>
+                {% if publicacion.archivo_video %}
+                    <video class="reproductor-video" controls playsinline preload="metadata"
+                           src="{% url 'core:archivo_video' publicacion.slug %}"
+                           aria-label="{{ publicacion.titulo }}">
+                        Tu navegador no puede reproducir este video.
+                    </video>
+                {% endif %}
+                {% if publicacion.enlace %}
+                    <div class="video-externo">
+                        {% if not publicacion.archivo_video %}
+                            <p>Este video se abre en la plataforma de origen.</p>
+                        {% endif %}
+                        <a class="boton" href="{{ publicacion.enlace }}">
+                            {% if publicacion.archivo_video %}Abrir enlace relacionado{% else %}Abrir video externo{% endif %}
+                        </a>
+                    </div>
+                {% endif %}
+                <div class="detalle-contenido descripcion-video">
+                    <p>{{ publicacion.resumen }}</p>
+                    {{ publicacion.contenido|linebreaks }}
+                </div>
+            </article>
+            {% if otros_videos %}
+                <aside class="otros-videos" aria-labelledby="otros-videos-titulo">
+                    <h2 id="otros-videos-titulo">Más videos</h2>
+                    <ul>
+                        {% for video in otros_videos %}
+                            <li><a href="{% url 'core:videos_detalle' video.slug %}">{{ video.titulo }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </aside>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

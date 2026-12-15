@@ -1,0 +1,20 @@
+{% if publicaciones %}
+    <div class="grid-tarjetas">
+        {% for publicacion in publicaciones %}
+            <article class="tarjeta">
+                <div class="tarjeta-contenido">
+                    <span class="categoria">{{ publicacion.get_seccion_display }}</span>
+                    <h3>{{ publicacion.titulo }}</h3>
+                    <p>{{ publicacion.resumen }}</p>
+                    {% if not portada_estatica %}
+                        <a class="enlace-contenido" href="{% url 'core:'|add:publicacion.seccion|add:'_detalle' publicacion.slug %}">Ver {{ publicacion.titulo }}</a>
+                    {% elif publicacion.enlace %}
+                        <a class="enlace-contenido" href="{{ publicacion.enlace }}">Abrir recurso</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Todavía no hay publicaciones en esta sección.</p>
+{% endif %}

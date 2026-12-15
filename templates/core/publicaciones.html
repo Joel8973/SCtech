@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}{{ titulo }} | SC-TECH{% endblock %}
+
+{% block contenido %}
+    <section class="seccion fondo-claro">
+        <div class="contenedor">
+            <div class="encabezado-seccion"><h2>{{ titulo }}</h2></div>
+            {% include 'core/partials/tarjetas.html' %}
+        </div>
+    </section>
+{% endblock %}

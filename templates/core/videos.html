@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}Videos educativos | SC-TECH{% endblock %}
+
+{% block contenido %}
+<section class="biblioteca-videos seccion">
+    <div class="contenedor">
+        <header class="encabezado-seccion">
+            <h1>Videos educativos</h1>
+        </header>
+        <div class="grid-tarjetas">
+            {% for video in publicaciones %}
+                <article class="tarjeta tarjeta-video">
+                    <a class="video-ficha" href="{% url 'core:videos_detalle' video.slug %}">
+                        <div class="video-cubierta" aria-hidden="true">
+                            <span class="video-icono">{% if video.archivo_video %}▶{% else %}↗{% endif %}</span>
+                        </div>
+                        <div class="tarjeta-contenido">
+                            <p class="video-tipo">
+                                {% if video.archivo_video %}Reproductor integrado{% elif video.enlace %}Enlace externo{% else %}Ficha del video{% endif %}
+                            </p>
+                            <h2>{{ video.titulo }}</h2>
+                            <p>{{ video.resumen }}</p>
+                        </div>
+                    </a>
+                </article>
+            {% empty %}
+                <p>Aún no hay videos educativos publicados.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

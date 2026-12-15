@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}{{ publicacion.titulo }} | SC-TECH{% endblock %}
+
+{% block contenido %}
+    <article class="seccion">
+        <div class="contenedor">
+            <header class="encabezado-seccion">
+                <a class="enlace-contenido" href="{% url 'core:'|add:publicacion.seccion %}">{{ publicacion.get_seccion_display }}</a>
+                <h1>{{ publicacion.titulo }}</h1>
+                <p>{{ publicacion.resumen }}</p>
+            </header>
+            <div class="detalle-contenido">{{ publicacion.contenido|linebreaks }}</div>
+            {% if publicacion.enlace %}
+                <a class="boton enlace-seccion" href="{{ publicacion.enlace }}">Abrir recurso</a>
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}

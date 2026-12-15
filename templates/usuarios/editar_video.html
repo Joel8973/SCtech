@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block titulo %}{% if video %}Editar video{% else %}Añadir video{% endif %} | SC-TECH{% endblock %}
+{% block contenido %}
+<section class="seccion contenedor">
+    <a class="enlace-contenido" href="{% url 'usuarios:videos' %}">Volver a Videos educativos</a>
+    <h1>{% if video %}Editar video{% else %}Añadir video{% endif %}</h1>
+    <p>Pega un enlace, por ejemplo de Facebook, o selecciona un archivo de video.</p>
+    <form class="formulario-video enlace-seccion" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button class="boton" type="submit">Guardar video</button>
+    </form>
+</section>
+{% endblock %}

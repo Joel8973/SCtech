@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block titulo %}Gestionar videos | SC-TECH{% endblock %}
+{% block contenido %}
+<section class="seccion contenedor">
+    <a class="enlace-contenido" href="{% url 'usuarios:panel' %}">Volver a Mi panel</a>
+    <h1>Videos educativos</h1>
+    {% if perms.core.add_videoeducativo %}
+        <a class="boton enlace-seccion" href="{% url 'usuarios:nuevo_video' %}">Añadir video</a>
+    {% endif %}
+    <div class="enlace-seccion">
+        {% for video in videos %}
+            <article class="tarjeta tarjeta-contenido">
+                <h2>{{ video.titulo }}</h2>
+                <p>{% if video.publicada %}Publicado{% else %}Borrador{% endif %}</p>
+                {% if perms.core.change_videoeducativo %}
+                    <a class="enlace-contenido" href="{% url 'usuarios:editar_video' video.pk %}">Editar {{ video.titulo }}</a>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p>Aún no hay videos educativos.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
