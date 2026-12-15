@@ -33,5 +33,6 @@ class Command(BaseCommand):
             dirs_exist_ok=True,
             ignore=ignore_patterns('xd'),
         )
-        (output / 'index.html').write_text(html.lstrip(), encoding='utf-8')
+        html = '\n'.join(line.rstrip() for line in html.lstrip().splitlines()) + '\n'
+        (output / 'index.html').write_text(html, encoding='utf-8')
         self.stdout.write(self.style.SUCCESS('Portada exportada a docs/index.html'))
