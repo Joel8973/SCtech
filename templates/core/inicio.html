@@ -7,11 +7,12 @@
         <section id="{{ modulo.seccion }}" class="seccion {% cycle 'fondo-claro' '' %}">
             <div class="contenedor">
                 <div class="encabezado-seccion"><h2>{{ modulo.titulo }}</h2></div>
-                {% include 'core/partials/tarjetas.html' with publicaciones=modulo.publicaciones %}
+                <div data-lista="{{ modulo.seccion }}">{% if portal_url and exportacion %}Cargando publicaciones…{% else %}{% include "core/partials/tarjetas.html" with publicaciones=modulo.publicaciones portada_estatica=exportacion %}{% endif %}</div>
                 {% if not portada_estatica %}
                     <a class="boton enlace-seccion" href="{% url 'core:'|add:modulo.seccion %}">Ver sección</a>
                 {% endif %}
             </div>
         </section>
     {% endfor %}
+    {% if portal_url %}{% include "core/partials/panel.html" %}{% endif %}
 {% endblock %}

@@ -5,19 +5,12 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from .models import Publicacion
+from .portal import portada
 from .video_storage import servir_video_local
 
 
-def secciones_portada():
-    publicadas = Publicacion.objects.filter(publicada=True)
-    return [
-        {'seccion': seccion, 'titulo': titulo, 'publicaciones': publicadas.filter(seccion=seccion)[:3]}
-        for seccion, titulo in Publicacion.Seccion.choices
-    ]
-
-
 def inicio(request):
-    return render(request, 'core/inicio.html', {'secciones': secciones_portada()})
+    return render(request, 'core/inicio.html', portada())
 
 
 def nosotros(request):

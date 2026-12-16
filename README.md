@@ -62,3 +62,21 @@ Configura estas variables de entorno en el servidor de Django:
 Aplica la migración con `python manage.py migrate` antes de abrir el panel. Con el endpoint configurado, Django guarda la referencia del archivo en la base de datos y el archivo en Supabase Storage. La ruta de reproducción solo genera enlaces firmados para publicaciones activas. Los enlaces emitidos caducan tras una hora. Sin configurar Storage, puedes probar el flujo con archivos en `media/` localmente.
 
 Reemplazar o eliminar un registro en Django deja el archivo previo en el bucket. Puedes retirar desde Storage los archivos que ya no estén asociados a una publicación. [Autenticación S3 para Supabase Storage](https://supabase.com/docs/guides/storage/s3/authentication)
+
+## Panel compartido de Supabase para la portada
+
+Esta opción usa la Data API activada en un proyecto nuevo. No requiere DATABASE_URL. En SQL Editor ejecuta supabase/panel.sql. En Authentication → Users crea la cuenta con correo confirmado. Desactiva el registro público si solo habrá administradores. Copia el UUID de la cuenta y ejecuta en SQL Editor:
+
+```sql
+insert into privado.administradores(usuario) values ('UUID-DE-LA-CUENTA') on conflict do nothing;
+```
+
+Ejecuta supabase/verificar.sql en SQL Editor para probar los permisos. Para revocar acceso elimina la fila de privado.administradores correspondiente al UUID.
+
+Crea supabase/publico.json con la Project URL y exclusivamente la clave publicable:
+
+```json
+{"url":"https://REFERENCIA.supabase.co","clave":"sb_publishable_REEMPLAZAR"}
+```
+
+Incluye este archivo público en el commit para que Actions genere la misma portada. Nunca incluyas claves secretas. Prueba con runserver y con manage.py exportar_portada. Al activar el panel, la portada de ambos entornos lee únicamente sctech_publicaciones al cargar. Empieza vacía. Si falla la conexión, Django conserva las tarjetas locales publicadas. SQLite y las páginas internas de Django siguen separadas. El panel acepta enlaces HTTPS a multimedia. Cerrar el panel finaliza la sesión.

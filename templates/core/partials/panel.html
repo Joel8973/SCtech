@@ -1,0 +1,28 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/css/panel.css' %}">
+<dialog id="gestion" aria-labelledby="titulo-panel">
+    <button type="button" id="cerrar">Cerrar</button>
+    <h2 id="titulo-panel">Gestión de SC-TECH</h2>
+    <p role="status" id="estado"></p>
+    <form id="acceso" method="post">
+        <label>Correo <input name="email" type="email" autocomplete="username" required></label>
+        <label>Contraseña <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" disabled>Iniciar sesión</button>
+    </form>
+    <div id="editor" hidden>
+        <button id="salir">Cerrar sesión</button>
+        <form id="ficha">
+            <label>Sección <select name="seccion">{% for m in secciones %}<option value="{{ m.seccion }}">{{ m.titulo }}</option>{% endfor %}</select></label>
+            <label>Título <input name="titulo" maxlength="180" required></label>
+            <label>Resumen <textarea name="resumen" maxlength="500"></textarea></label>
+            <label>Contenido <textarea name="contenido" rows="4"></textarea></label>
+            <label>Enlace al recurso <input type="url" name="enlace" pattern="https://.+" placeholder="https://"></label>
+            <label><input type="checkbox" name="publicada"> Publicar en la portada</label>
+            <p>Si dejas la casilla desmarcada, se guarda como borrador.</p>
+            <button>Guardar</button> <button type="reset">Nueva publicación</button>
+        </form>
+        <h3>Publicaciones y borradores</h3>
+        <div id="registros"></div>
+    </div>
+</dialog>
+<script defer src="{% static 'core/panel.js' %}" data-url="{{ portal_url }}" data-clave="{{ portal_clave }}"></script>

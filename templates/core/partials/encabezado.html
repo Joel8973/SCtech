@@ -35,7 +35,9 @@
                 <a href="{% if portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}">Nosotros</a>
                 <a href="{% if portada_estatica %}#noticias{% else %}{% url 'core:noticias' %}{% endif %}">Publicaciones</a>
 
-                {% if user.is_authenticated %}
+                {% if portal_url %}
+                    <button class="boton-login" id="abrir-panel" type="button">Administrar</button>
+                {% elif user.is_authenticated %}
                     <a href="{% url 'usuarios:panel' %}"
                        class="boton-login">
                         Mi panel
