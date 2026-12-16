@@ -1,0 +1,34 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}{{ titulo }} | SC-TECH{% endblock %}
+
+{% block contenido %}
+    <section class="seccion fondo-claro modulo-publicaciones" data-modulo="{{ seccion }}">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <a class="enlace-contenido" href="{{ portal_enlaces.inicio }}">← Inicio</a>
+                <h1>{{ titulo }}</h1>
+            </div>
+            <div class="filtros-modulo" hidden>
+                <label>Buscar <input type="search" placeholder="Título o palabra clave"></label>
+                <label>Ordenar por
+                    <select>
+                        <option value="recientes">Más recientes</option>
+                        <option value="antiguas">Más antiguas</option>
+                        <option value="titulo">Título de A a Z</option>
+                    </select>
+                </label>
+            </div>
+            <p class="estado-modulo" role="status"></p>
+            <button class="boton reintentar-modulo" type="button" hidden>Reintentar</button>
+            <div data-lista="{{ seccion }}">
+                {% if exportacion %}
+                    <p>Cargando publicaciones…</p>
+                {% else %}
+                    {% include 'core/partials/tarjetas.html' with portada_estatica=False %}
+                {% endif %}
+            </div>
+            <noscript>Activa JavaScript para cargar las publicaciones y usar la búsqueda.</noscript>
+        </div>
+    </section>
+{% endblock %}

@@ -19,16 +19,16 @@
                 <div>
                     <h3>Explorar</h3>
 
-                    <a href="{% if portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}">La Sociedad</a>
-                    <a href="{% if portada_estatica %}#videos{% else %}{% url 'core:videos' %}{% endif %}">Videos educativos</a>
-                    <a href="{% if portada_estatica %}#podcasts{% else %}{% url 'core:podcasts' %}{% endif %}">Podcasts</a>
-                    <a href="{% if portada_estatica %}#noticias{% else %}{% url 'core:noticias' %}{% endif %}">Noticias</a>
+                    <a href="{% if portal_url %}{{ portal_enlaces.nosotros }}{% elif portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}">La Sociedad</a>
+                    <a href="{% if portal_url %}{{ portal_enlaces.videos }}{% elif portada_estatica %}#videos{% else %}{% url 'core:videos' %}{% endif %}">Videos educativos</a>
+                    <a href="{% if portal_url %}{{ portal_enlaces.podcasts }}{% elif portada_estatica %}#podcasts{% else %}{% url 'core:podcasts' %}{% endif %}">Podcasts</a>
+                    <a href="{% if portal_url %}{{ portal_enlaces.noticias }}{% elif portada_estatica %}#noticias{% else %}{% url 'core:noticias' %}{% endif %}">Noticias</a>
                 </div>
 
                 <div>
                     <h3>Plataforma</h3>
 
-                    <a href="{% if portada_estatica %}#actividades{% else %}{% url 'core:actividades' %}{% endif %}">Actividades</a>
+                    <a href="{% if portal_url %}{{ portal_enlaces.actividades }}{% elif portada_estatica %}#actividades{% else %}{% url 'core:actividades' %}{% endif %}">Actividades</a>
 
                     {% if user.is_authenticated %}
                         <a href="{% url 'usuarios:panel' %}">

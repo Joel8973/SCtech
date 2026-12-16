@@ -5,12 +5,15 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from .models import Publicacion
-from .portal import portada
+from .portal import configuracion_portal, secciones_portada
 from .video_storage import servir_video_local
 
 
 def inicio(request):
-    return render(request, 'core/inicio.html', portada())
+    return render(request, 'core/inicio.html', {
+        'secciones': secciones_portada(),
+        **configuracion_portal(),
+    })
 
 
 def nosotros(request):
@@ -18,6 +21,14 @@ def nosotros(request):
 
 
 def publicaciones(request, seccion):
+    contexto_portal = configuracion_portal()
+    if contexto_portal:
+        return render(request, 'core/modulo.html', {
+            **contexto_portal,
+            'seccion': seccion,
+            'titulo': Publicacion.Seccion(seccion).label,
+            'publicaciones': Publicacion.objects.filter(seccion=seccion, publicada=True),
+        })
     plantilla = 'core/videos.html' if seccion == Publicacion.Seccion.VIDEO else 'core/publicaciones.html'
     return render(request, plantilla, {
         'titulo': Publicacion.Seccion(seccion).label,

@@ -32,8 +32,8 @@
             </div>
 
             <div class="opciones-superiores">
-                <a href="{% if portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}">Nosotros</a>
-                <a href="{% if portada_estatica %}#noticias{% else %}{% url 'core:noticias' %}{% endif %}">Publicaciones</a>
+                <a href="{% if portal_url %}{{ portal_enlaces.nosotros }}{% elif portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}">Nosotros</a>
+                <a href="{% if portal_url %}{{ portal_enlaces.noticias }}{% elif portada_estatica %}#noticias{% else %}{% url 'core:noticias' %}{% endif %}">Publicaciones</a>
 
                 {% if portal_url %}
                     <button class="boton-login" id="abrir-panel" type="button">Administrar</button>

@@ -12,7 +12,7 @@
     <div id="editor" hidden>
         <button id="salir">Cerrar sesión</button>
         <form id="ficha">
-            <label>Sección <select name="seccion">{% for m in secciones %}<option value="{{ m.seccion }}">{{ m.titulo }}</option>{% endfor %}</select></label>
+            <label>Sección <select name="seccion">{% for m in portal_modulos %}<option value="{{ m.seccion }}"{% if m.seccion == seccion %} selected{% endif %}>{{ m.titulo }}</option>{% endfor %}</select></label>
             <label>Título <input name="titulo" maxlength="180" required></label>
             <label>Resumen <textarea name="resumen" maxlength="500"></textarea></label>
             <label>Contenido <textarea name="contenido" rows="4"></textarea></label>
@@ -25,4 +25,4 @@
         <div id="registros"></div>
     </div>
 </dialog>
-<script defer src="{% static 'core/panel.js' %}" data-url="{{ portal_url }}" data-clave="{{ portal_clave }}"></script>
+<script type="module" src="{% static 'core/panel.js' %}"></script>

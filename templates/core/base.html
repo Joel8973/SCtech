@@ -6,13 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block titulo %}SC-TECH | Universidad Técnica de Cotopaxi{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'core/css/sitio.css' %}">
+    {% if portal_url %}
+        <link rel="stylesheet" href="{% static 'core/css/modulos.css' %}">
+        <script type="module" src="{% static 'core/publicaciones.js' %}"></script>
+    {% endif %}
 </head>
 <body>
     {% include 'core/partials/encabezado.html' %}
     {% include 'core/partials/navegacion.html' %}
-    <main>
+    <main{% if portal_url %} data-portal-url="{{ portal_url }}" data-portal-clave="{{ portal_clave }}"{% endif %}>
         {% block contenido %}{% endblock %}
     </main>
+    {% if portal_url %}{% include 'core/partials/panel.html' %}{% endif %}
     {% include 'core/partials/pie.html' %}
 </body>
 </html>
