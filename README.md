@@ -39,9 +39,9 @@ Django exige SSL para la conexión configurada mediante `DATABASE_URL`. Las migr
 
 La portada se publica en [SC-TECH en GitHub Pages](https://joel8973.github.io/SCtech/). Configura una vez **Settings → Pages → Build and deployment → Source → GitHub Actions** en el repositorio. A partir de entonces, cada push a `main` ejecuta el flujo [Publicar portada en GitHub Pages](.github/workflows/pages.yml).
 
-El flujo instala las dependencias, aplica todas las migraciones en una SQLite nueva del ejecutor, ejecuta las pruebas y regenera la portada y sus recursos con `python manage.py exportar_portada`. Publica únicamente la carpeta `docs/`. La exportación de CI carga el contenido público de `core/fixtures/portada_pages.json` en una base nueva. Para cambiar los enlaces o publicaciones visibles en la portada de GitHub, actualiza ese archivo y súbelo junto con los cambios de código. Las cuentas, los borradores y los archivos de video del panel local quedan fuera de GitHub Pages.
+El flujo instala las dependencias, aplica las migraciones en una SQLite nueva, ejecuta las pruebas y genera el sitio con `python manage.py exportar_portada`. Publica la carpeta `docs/`. Con el panel de Supabase configurado, el sitio incluye páginas para videos educativos, pódcasts, noticias y actividades. Cada módulo consulta el contenido público al cargar. Sin esta configuración, la exportación usa `core/fixtures/portada_pages.json` para generar la portada.
 
-GitHub Pages sirve la portada estática. El inicio de sesión, el panel, el catálogo dinámico y las migraciones de una base Supabase requieren un servidor Django. La automatización de Pages deja el servidor local y la base Supabase fuera del despliegue.
+GitHub Pages aloja el HTML y JavaScript del sitio. Supabase gestiona el inicio de sesión del panel compartido y las publicaciones. El administrador de Django y los archivos locales requieren el servidor Django.
 
 ## Videos educativos
 
@@ -79,4 +79,6 @@ Crea supabase/publico.json con la Project URL y exclusivamente la clave publicab
 {"url":"https://REFERENCIA.supabase.co","clave":"sb_publishable_REEMPLAZAR"}
 ```
 
-Incluye este archivo público en el commit para que Actions genere la misma portada. Nunca incluyas claves secretas. Prueba con runserver y con manage.py exportar_portada. Al activar el panel, la portada de ambos entornos lee únicamente sctech_publicaciones al cargar. Empieza vacía. Si falla la conexión, Django conserva las tarjetas locales publicadas. SQLite y las páginas internas de Django siguen separadas. El panel acepta enlaces HTTPS a multimedia. Cerrar el panel finaliza la sesión.
+Incluye este archivo público en el commit para que Actions genere la portada y los módulos. Nunca incluyas claves secretas. La portada y los módulos de ambos entornos leen `sctech_publicaciones` al cargar. Si falla la conexión, Django conserva las tarjetas locales publicadas. Los módulos ofrecen búsqueda, orden y reproductores integrados para enlaces compatibles de YouTube, Spotify y archivos directos de audio y video. El panel acepta enlaces HTTPS y permite indicar si una entrada queda como borrador o se publica. Cerrar el panel finaliza la sesión.
+
+Para subir archivos desde **Administrar**, ejecuta `supabase/videos.sql` una vez en el SQL Editor del mismo proyecto, después de `panel.sql`. Esto añade el campo de video y crea el bucket privado `sctech-videos`. Selecciona **Videos educativos** o **Pódcasts**, adjunta un MP4 o WebM de hasta 50 MB y guarda. Marca **Publicar en la portada** para que los visitantes puedan reproducirlo. Si retiras una publicación de la portada, deja de emitir enlaces de reproducción. Los enlaces emitidos antes de retirarla pueden seguir funcionando hasta una hora.

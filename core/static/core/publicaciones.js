@@ -1,3 +1,5 @@
+import { firmarVideo } from './videos-subidos.js';
+
 const portal = document.querySelector('[data-portal-url]');
 export const rutaPublicaciones = '/rest/v1/sctech_publicaciones';
 
@@ -61,11 +63,12 @@ function agregarReproductor(cuerpo, fuente, publicacion) {
     const detalle = agregar(cuerpo, 'details', '', 'publicacion-detalle');
     agregar(detalle, 'summary', publicacion.seccion === 'podcasts' ? 'Escuchar' : 'Ver video');
     let reproductor;
-    detalle.ontoggle = () => {
-        if (detalle.open && !reproductor) {
-            reproductor = crearReproductor(fuente, publicacion);
-            detalle.append(reproductor);
-        } else if (!detalle.open && reproductor) {
+    let apertura = 0;
+    let mensaje;
+    detalle.ontoggle = async () => {
+        const solicitud = ++apertura;
+        mensaje?.remove();
+        if (!detalle.open && reproductor) {
             if (fuente.tipo !== 'iframe') {
                 reproductor.pause();
                 reproductor.removeAttribute('src');
@@ -73,6 +76,31 @@ function agregarReproductor(cuerpo, fuente, publicacion) {
             }
             reproductor.remove();
             reproductor = null;
+        }
+        if (!detalle.open || reproductor) return;
+        try {
+            let src = fuente.src;
+            if (fuente.archivo) {
+                mensaje = agregar(detalle, 'p', 'Cargando video…');
+                mensaje.setAttribute('role', 'status');
+                src = await firmarVideo(fuente.archivo);
+            }
+            if (solicitud !== apertura || !detalle.open || !detalle.isConnected) return;
+            mensaje?.remove();
+            reproductor = crearReproductor({...fuente, src}, publicacion);
+            if (fuente.archivo) {
+                reproductor.addEventListener('error', () => {
+                    if (reproductor && detalle.open) {
+                        mensaje = agregar(detalle, 'p', 'No se pudo reproducir. Cierra y vuelve a abrir el reproductor.');
+                    }
+                }, {once: true});
+            }
+            detalle.append(reproductor);
+        } catch {
+            if (solicitud === apertura && detalle.open) {
+                if (!mensaje?.isConnected) mensaje = agregar(detalle, 'p');
+                mensaje.textContent = 'No se pudo abrir el video. Cierra el reproductor y vuelve a intentarlo.';
+            }
         }
     };
 }
@@ -96,6 +124,7 @@ function crearReproductor(fuente, publicacion) {
 }
 
 function mostrarPublicaciones(lista, publicaciones, catalogo) {
+    for (const reproductor of lista.querySelectorAll('audio, video')) reproductor.pause();
     lista.replaceChildren();
     if (!publicaciones.length) return;
     const tarjetas = agregar(lista, 'div', '', 'grid-tarjetas');
@@ -110,19 +139,23 @@ function mostrarPublicaciones(lista, publicaciones, catalogo) {
             agregar(detalle, 'p', publicacion.contenido);
         }
         const enlace = enlaceSeguro(publicacion.enlace);
-        if (!enlace) continue;
-
-        if (catalogo && ['videos', 'podcasts'].includes(publicacion.seccion)) {
+        if (publicacion.archivo_video) {
+            agregarReproductor(cuerpo, {
+                tipo: 'video',
+                clase: 'publicacion-video',
+                archivo: publicacion.archivo_video,
+            }, publicacion);
+        } else if (enlace && catalogo && ['videos', 'podcasts'].includes(publicacion.seccion)) {
             const fuente = fuenteMultimedia(enlace);
             if (fuente) agregarReproductor(cuerpo, fuente, publicacion);
         }
-        agregar(cuerpo, 'a', 'Abrir recurso', 'enlace-contenido publicacion-externa').href = enlace.href;
+        if (enlace) agregar(cuerpo, 'a', 'Abrir recurso', 'enlace-contenido publicacion-externa').href = enlace.href;
     }
 }
 
 async function consultarPublicaciones(seccion, limite) {
     const consultas = new URLSearchParams({
-        select: 'id,seccion,titulo,resumen,contenido,enlace,creada',
+        select: '*',
         seccion: 'eq.' + seccion,
         publicada: 'eq.true',
         order: 'creada.desc,id.desc',

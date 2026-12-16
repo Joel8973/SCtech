@@ -1,6 +1,7 @@
 from shutil import copytree, ignore_patterns
 
 from django.conf import settings
+from django.contrib.staticfiles.storage import StaticFilesStorage
 from django.core.management.base import BaseCommand
 from django.template.loader import render_to_string
 from django.test import override_settings
@@ -8,6 +9,15 @@ from django.test import override_settings
 
 from core.models import Publicacion
 from core.portal import configuracion_portal, secciones_portada
+
+
+class RecursosExportados(StaticFilesStorage):
+    def __init__(self, prefijo):
+        super().__init__(base_url='static/')
+        self.prefijo = prefijo
+
+    def url(self, name):
+        return self.prefijo + super().url(name)
 
 
 class Command(BaseCommand):
@@ -19,7 +29,7 @@ class Command(BaseCommand):
         self.exportar_html(output / 'index.html', 'core/inicio.html', {
             **portal,
             'secciones': secciones_portada(),
-        }, 'static/')
+        }, '')
 
         if portal:
             contexto_modulos = configuracion_portal(prefijo='../')
@@ -28,7 +38,7 @@ class Command(BaseCommand):
                     **contexto_modulos,
                     'seccion': seccion,
                     'titulo': titulo,
-                }, '../static/')
+                }, '../')
 
         copytree(
             settings.BASE_DIR / 'core' / 'static',
@@ -38,12 +48,12 @@ class Command(BaseCommand):
         )
         self.stdout.write(self.style.SUCCESS('Sitio exportado a docs/'))
 
-    def exportar_html(self, destino, plantilla, contexto, static_url):
+    def exportar_html(self, destino, plantilla, contexto, prefijo):
         storages = {
             **settings.STORAGES,
             'staticfiles': {
-                'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
-                'OPTIONS': {'base_url': static_url},
+                'BACKEND': 'core.management.commands.exportar_portada.RecursosExportados',
+                'OPTIONS': {'prefijo': prefijo},
             },
         }
         with override_settings(STORAGES=storages):

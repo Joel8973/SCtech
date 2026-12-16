@@ -17,6 +17,14 @@
             <label>Resumen <textarea name="resumen" maxlength="500"></textarea></label>
             <label>Contenido <textarea name="contenido" rows="4"></textarea></label>
             <label>Enlace al recurso <input type="url" name="enlace" pattern="https://.+" placeholder="https://"></label>
+            <fieldset id="campo-video" hidden>
+                <legend>Archivo de video</legend>
+                <p id="ayuda-video">MP4 o WebM, hasta 50 MB. El archivo se sube al guardar.</p>
+                <label>Seleccionar video <input id="video-local" type="file" accept="video/mp4,video/webm,.mp4,.webm" aria-describedby="ayuda-video"></label>
+                <p id="video-guardado" hidden>Esta publicación tiene un video guardado. Selecciona otro para reemplazarlo.</p>
+                <label id="opcion-retirar-video" hidden><input id="retirar-video" type="checkbox"> Retirar el video guardado</label>
+                <progress id="progreso-video" max="1" aria-label="Progreso de subida del video" hidden></progress>
+            </fieldset>
             <label><input type="checkbox" name="publicada"> Publicar en la portada</label>
             <p>Si dejas la casilla desmarcada, se guarda como borrador.</p>
             <button>Guardar</button> <button type="reset">Nueva publicación</button>

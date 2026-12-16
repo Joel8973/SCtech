@@ -1,9 +1,11 @@
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
@@ -46,6 +48,32 @@ class PublicacionesTests(TestCase):
         ):
             with self.subTest(ruta=ruta, slug=slug):
                 self.assertEqual(self.client.get(reverse(ruta, args=[slug])).status_code, 404)
+
+    def test_exportacion_conserva_rutas_relativas_desde_cada_modulo(self):
+        static = Path(__file__).resolve().parent / 'static'
+        with TemporaryDirectory() as temporal:
+            base = Path(temporal)
+            (base / 'core').mkdir()
+            (base / 'core/static').symlink_to(static, target_is_directory=True)
+            (base / 'supabase').mkdir()
+            (base / 'supabase/publico.json').write_text(
+                '{"url":"https://demo.supabase.co","clave":"sb_publishable_prueba"}',
+                encoding='utf-8',
+            )
+            with self.settings(BASE_DIR=base):
+                call_command('exportar_portada')
+
+            docs = base / 'docs'
+            inicio = (docs / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('src="static/core/publicaciones.js"', inicio)
+            for seccion in Publicacion.Seccion.values:
+                with self.subTest(seccion=seccion):
+                    pagina = (docs / seccion / 'index.html').read_text(encoding='utf-8')
+                    self.assertIn(f'href="{seccion}/"', inicio)
+                    self.assertIn(f'href="../{seccion}/" aria-current="page"', pagina)
+                    self.assertIn('src="../static/core/publicaciones.js"', pagina)
+                    self.assertIn('src="../static/core/panel.js"', pagina)
+                    self.assertTrue((docs / 'static/core/publicaciones.js').is_file())
 
 
 class VideosEducativosTests(TestCase):
