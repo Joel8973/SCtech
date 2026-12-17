@@ -1,43 +1,23 @@
+{% load static %}
 <section class="hero" id="inicio">
-
-            <div class="contenedor hero-contenido">
-
-                <div class="hero-texto">
-
-                    <span class="etiqueta-hero">
-                        Universidad Técnica de Cotopaxi
-                    </span>
-
-                    <h1>
-                        Explora, aprende
-                        <br>
-                        y <span>transforma.</span>
-                    </h1>
-
-                    <p>
-                        Bienvenido a SC-TECH, un espacio
-                        estudiantil dedicado al aprendizaje,
-                        la innovación y el desarrollo de
-                        competencias tecnológicas.
-
-                        Descubre contenidos educativos,
-                        proyectos y oportunidades para
-                        fortalecer tus conocimientos.
-                    </p>
-
-                    <div class="botones">
-                        <a href="#videos" class="boton">
-                            Explorar contenidos
-                        </a>
-
-                        <a href="{% if portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}"
-                           class="boton boton-borde">
-                            Conocer la Sociedad
-                        </a>
-                    </div>
-
-                </div>
-
+    <div class="contenedor hero-contenido">
+        <div class="hero-texto">
+            <p class="etiqueta-hero">Universidad Técnica de Cotopaxi</p>
+            <h1>Explora, aprende <span>y transforma.</span></h1>
+            <p class="hero-descripcion">
+                Bienvenido a SC-TECH, un espacio estudiantil dedicado al aprendizaje,
+                la innovación y el desarrollo de competencias tecnológicas.
+            </p>
+            <div class="botones">
+                <a href="#videos" class="boton">Explorar contenidos <span aria-hidden="true">↓</span></a>
+                <a href="{% if portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}"
+                   class="boton boton-borde">Conocer la Sociedad</a>
             </div>
-
-        </section>
+        </div>
+        <div class="hero-identidad" aria-hidden="true">
+            <div class="hero-logo">
+                <img src="{% static 'core/img/Logo SC-TECH con laptop y birrete.png' %}" alt="" width="1254" height="1254">
+            </div>
+        </div>
+    </div>
+</section>

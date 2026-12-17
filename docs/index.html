@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SC-TECH | Universidad Técnica de Cotopaxi</title>
     <link rel="stylesheet" href="static/core/css/sitio.css">
+
 </head>
 <body>
 
@@ -50,62 +51,44 @@
         </div>
     </header>
 
-    <nav class="navegacion">
+    <nav class="navegacion" aria-label="Navegación principal">
         <div class="contenedor navegacion-contenido">
+
             <a href="#inicio">Inicio</a>
             <a href="#nosotros">La Sociedad</a>
             <a href="#videos">Videos educativos</a>
             <a href="#podcasts">Podcasts</a>
             <a href="#noticias">Noticias</a>
             <a href="#actividades">Actividades</a>
+
         </div>
     </nav>
 
     <main>
 
-    <section class="hero" id="inicio">
 
-            <div class="contenedor hero-contenido">
-
-                <div class="hero-texto">
-
-                    <span class="etiqueta-hero">
-                        Universidad Técnica de Cotopaxi
-                    </span>
-
-                    <h1>
-                        Explora, aprende
-                        <br>
-                        y <span>transforma.</span>
-                    </h1>
-
-                    <p>
-                        Bienvenido a SC-TECH, un espacio
-                        estudiantil dedicado al aprendizaje,
-                        la innovación y el desarrollo de
-                        competencias tecnológicas.
-
-                        Descubre contenidos educativos,
-                        proyectos y oportunidades para
-                        fortalecer tus conocimientos.
-                    </p>
-
-                    <div class="botones">
-                        <a href="#videos" class="boton">
-                            Explorar contenidos
-                        </a>
-
-                        <a href="#nosotros"
-                           class="boton boton-borde">
-                            Conocer la Sociedad
-                        </a>
-                    </div>
-
-                </div>
-
+<section class="hero" id="inicio">
+    <div class="contenedor hero-contenido">
+        <div class="hero-texto">
+            <p class="etiqueta-hero">Universidad Técnica de Cotopaxi</p>
+            <h1>Explora, aprende <span>y transforma.</span></h1>
+            <p class="hero-descripcion">
+                Bienvenido a SC-TECH, un espacio estudiantil dedicado al aprendizaje,
+                la innovación y el desarrollo de competencias tecnológicas.
+            </p>
+            <div class="botones">
+                <a href="#videos" class="boton">Explorar contenidos <span aria-hidden="true">↓</span></a>
+                <a href="#nosotros"
+                   class="boton boton-borde">Conocer la Sociedad</a>
             </div>
-
-        </section>
+        </div>
+        <div class="hero-identidad" aria-hidden="true">
+            <div class="hero-logo">
+                <img src="static/core/img/Logo%20SC-TECH%20con%20laptop%20y%20birrete.png" alt="" width="1254" height="1254">
+            </div>
+        </div>
+    </div>
+</section>
 
     <section class="seccion" id="nosotros">
 
@@ -178,7 +161,7 @@
         <section id="videos" class="seccion fondo-claro">
             <div class="contenedor">
                 <div class="encabezado-seccion"><h2>Videos educativos</h2></div>
-
+                <div data-lista="videos" data-limite="3">
     <div class="grid-tarjetas">
 
             <article class="tarjeta">
@@ -194,7 +177,7 @@
 
     </div>
 
-
+</div>
 
             </div>
         </section>
@@ -202,10 +185,10 @@
         <section id="podcasts" class="seccion ">
             <div class="contenedor">
                 <div class="encabezado-seccion"><h2>Pódcasts</h2></div>
-
+                <div data-lista="podcasts" data-limite="3">
     <p>Todavía no hay publicaciones en esta sección.</p>
 
-
+</div>
 
             </div>
         </section>
@@ -213,10 +196,10 @@
         <section id="noticias" class="seccion fondo-claro">
             <div class="contenedor">
                 <div class="encabezado-seccion"><h2>Noticias</h2></div>
-
+                <div data-lista="noticias" data-limite="3">
     <p>Todavía no hay publicaciones en esta sección.</p>
 
-
+</div>
 
             </div>
         </section>
@@ -224,16 +207,17 @@
         <section id="actividades" class="seccion ">
             <div class="contenedor">
                 <div class="encabezado-seccion"><h2>Actividades</h2></div>
-
+                <div data-lista="actividades" data-limite="3">
     <p>Todavía no hay publicaciones en esta sección.</p>
 
-
+</div>
 
             </div>
         </section>
 
 
     </main>
+
     <footer>
 
         <div class="contenedor">
