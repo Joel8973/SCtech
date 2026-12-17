@@ -2,13 +2,11 @@
         <div class="contenedor navegacion-contenido">
             {% if portal_url %}
                 <a href="{{ portal_enlaces.inicio }}"{% if not seccion %} aria-current="page"{% endif %}>Inicio</a>
-                <a href="{{ portal_enlaces.nosotros }}">La Sociedad</a>
                 {% for modulo in portal_modulos %}
                     <a href="{{ modulo.href }}"{% if modulo.seccion == seccion %} aria-current="page"{% endif %}>{{ modulo.titulo }}</a>
                 {% endfor %}
             {% else %}
             <a href="{% if portada_estatica %}#inicio{% else %}{% url 'core:inicio' %}{% endif %}">Inicio</a>
-            <a href="{% if portada_estatica %}#nosotros{% else %}{% url 'core:nosotros' %}{% endif %}">La Sociedad</a>
             <a href="{% if portada_estatica %}#videos{% else %}{% url 'core:videos' %}{% endif %}">Videos educativos</a>
             <a href="{% if portada_estatica %}#podcasts{% else %}{% url 'core:podcasts' %}{% endif %}">Podcasts</a>
             <a href="{% if portada_estatica %}#noticias{% else %}{% url 'core:noticias' %}{% endif %}">Noticias</a>
